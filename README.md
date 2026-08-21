@@ -23,7 +23,7 @@ Both systems are built with **n8n** (self-hosted) and **Claude** (Anthropic API)
 - Structured data extraction from free text using delimiters, parsed with expressions.
 - Versioned publishes and production execution monitoring.
 
-**Result.** From ~1 hour per post to ~2 minutes, consistent voice, infrastructure cost under €1/month.
+**Result.** From ~1 hour per post to just minutes, consistent voice, infrastructure cost under €1/month.
 
 ## System 2 — Lead intake & qualification
 
