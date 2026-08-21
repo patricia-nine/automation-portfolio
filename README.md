@@ -1,4 +1,4 @@
-# automation-portfolio
+# n8n-ai-automations
 
 Two AI automation systems I built and run in production for my own business — I work as a DJ/producer under the name [Patricia Nine](https://www.patricianine.com), and my own operation is my first client.
 
