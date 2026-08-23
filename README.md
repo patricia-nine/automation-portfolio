@@ -12,9 +12,13 @@ Both systems are built with **n8n** (self-hosted) and **Claude** (Anthropic API)
 
 ## System 1 — Content agent + daily reminder
 
+![Content agent workflow](images/content-agent.png)
+
 **Problem.** As a self-managed artist, social media was the task that always got postponed: ~1 hour per post, inconsistent voice.
 
 **Solution.** I message a Telegram bot ("gig on Saturday at X, prepare the post"). An AI agent — with a system prompt that encodes my actual writing voice, built from real style references — replies in seconds with three caption options, hashtags and a visual idea. Every piece is archived automatically to a Google Sheets editorial calendar (date, an event summary extracted by the model itself, caption, status). A second scheduled workflow checks the calendar every morning and reminds me what is due.
+
+![Daily reminder workflow](images/daily-reminder.png)
 
 **Details that matter**
 
@@ -27,11 +31,19 @@ Both systems are built with **n8n** (self-hosted) and **Claude** (Anthropic API)
 
 ## System 2 — Lead intake & qualification
 
+![Lead intake workflow](images/lead-intake.png)
+
 **Problem.** Booking requests arrived through scattered channels, with no central record and no prioritization.
 
 **Solution.** An n8n form feeds an AI agent that qualifies each request (high / medium / low priority) on conservative, factual criteria — completeness, concrete dates, plausibility. Deliberately no budget field: pricing is initiated by the artist, and the AI is instructed never to commit to figures. Each lead lands in a Sheets CRM with factual notes, and a Telegram notification arrives with a professional reply draft in the requester's language (ES / EN / PT) asking exactly for the data needed to prepare a proposal.
 
 **Result.** Verified in production: complete request → high priority with a ready-to-send draft; vague request → low priority with an information request. First-response time: from hours to minutes.
+
+## Reliability
+
+![Error handler workflow](images/error-handler.png)
+
+Every workflow declares a shared error workflow: if any execution fails — an API hiccup, an expired OAuth token, an unreachable webhook — a Telegram alert arrives with the workflow name and the error message. API and Sheets nodes retry on failure before that alert fires, so transient errors resolve themselves and only real problems reach me.
 
 ## Stack
 
