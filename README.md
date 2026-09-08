@@ -1,6 +1,6 @@
 # n8n-ai-automations
 
-Two AI automation systems I built and run in production for my own business — I work as a DJ/producer under the name [Patricia Nine](https://www.patricianine.com), and my own operation is my first client.
+Two AI automation systems (three workflows) that I built and run in production for my own business — I work as a DJ/producer under the name [Patricia Nine](https://www.patricianine.com), and my own operation is my first client.
 
 Both systems are built with **n8n** (self-hosted) and **Claude** (Anthropic API), and have been live in production since August 2026.
 
@@ -44,6 +44,8 @@ Both systems are built with **n8n** (self-hosted) and **Claude** (Anthropic API)
 ![Error handler workflow](images/error-handler.png)
 
 Every workflow declares a shared error workflow: if any execution fails — an API hiccup, an expired OAuth token, an unreachable webhook — a Telegram alert arrives with the workflow name and the error message. API and Sheets nodes retry on failure before that alert fires, so transient errors resolve themselves and only real problems reach me.
+
+Together with the access gate and the anti-hallucination rules above, this is the unglamorous layer that makes agent systems usable in production: guardrails on what the model may assert, permissioning on who can trigger it, retries and alerting for observability, and a human kept in the loop for anything the model should not decide on its own.
 
 ## Stack
 
